@@ -1,0 +1,80 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: hmdp
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/dingping?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+  redis:
+    database: 0
+    timeout: 1s
+    connect-timeout: 1s
+    cluster:
+      nodes:
+        - 127.0.0.1:7000
+        - 127.0.0.1:7001
+        - 127.0.0.1:7002
+        - 127.0.0.1:7003
+        - 127.0.0.1:7004
+        - 127.0.0.1:7005
+      max-redirects: 5
+    lettuce:
+      cluster:
+        refresh:
+          adaptive: true
+          period: 2s
+          dynamic-refresh-sources: true
+      pool:
+        max-active: 30
+        max-idle: 15
+        min-idle: 5
+        time-between-eviction-runs: 10s
+  jackson:
+    default-property-inclusion: non_null
+
+mybatis-plus:
+  type-aliases-package: com.hmdp.entity
+
+logging:
+  level:
+    com.hmdp: debug
+
+rocketmq:
+  enabled: true
+  name-server: 127.0.0.1:9876
+  producer:
+    group: hmdp-seckill-producer
+
+seckill:
+  async-enabled: true
+  redis-retry:
+    max-attempts: 8
+    initial-backoff-ms: 100
+  dispatch:
+    workers: 8
+
+redisson:
+  enabled: true
+  mode: cluster
+  cluster-addresses: redis://127.0.0.1:7000,redis://127.0.0.1:7001,redis://127.0.0.1:7002,redis://127.0.0.1:7003,redis://127.0.0.1:7004,redis://127.0.0.1:7005
+  sentinel-master: mymaster
+  sentinel-addresses: redis://127.0.0.1:26379,redis://127.0.0.1:26380,redis://127.0.0.1:26381
+  address: redis://127.0.0.1:6379
+  database: 0
+  connection-minimum-idle-size: 4
+  connection-pool-size: 16
+
+canal:
+  enabled: false
+  host: 127.0.0.1
+  port: 11111
+  destination: example
+  username: canal
+  password: canal
+  filter: 'dingping\.tb_shop'
+  batch-size: 100
+  timeout-ms: 100
